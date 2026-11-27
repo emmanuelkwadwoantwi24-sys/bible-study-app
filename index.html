@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bible Study App</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fdf6e3;margin:0;padding:0;color:#333}
+header{background:#2c3e50;color:white;padding:20px;text-align:center}
+header h1{margin:0} header p{opacity:.8}
+.container{max-width:700px;margin:0 auto;padding:15px}
+.card{background:white;border-radius:12px;padding:18px;margin:15px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+h2{color:#2c3e50;margin-top:0}
+button{background:#e67e22;color:white;border:none;padding:10px 15px;border-radius:8px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+input,textarea,select{width:100%;padding:10px;margin-top:8px;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
+.verse{font-size:19px;line-height:1.6;font-style:italic}
+.small{font-size:13px;color:#888}
+nav{display:flex;gap:8px;position:sticky;top:0;background:#fdf6e3;padding:10px 0}
+nav button{background:#2c3e50}
+.active{background:#e67e22!important}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h1>📖 Bible Study App</h1><p>Read • Reflect • Pray • Grow</p></header>
+<div class="container">
+<nav>
+<button onclick="show('home',this)" class="active">Home</button>
+<button onclick="show('study',this)">Study</button>
+<button onclick="show('notes',this)">Notes</button>
+<button onclick="show('prayer',this)">Prayer</button>
+</nav>
+
+<div id="home" class="card">
+<h2>✨ Verse of the Day</h2>
+<p class="verse" id="verseText">"I can do all things through Christ who strengthens me."</p>
+<p><b id="verseRef">Philippians 4:13</b></p>
+<button onclick="newVerse()">New Verse →</button>
+<h2>📅 Today's Plan</h2>
+<p><b>Read:</b> John 1:1-14 - The Word Became Flesh</p>
+<p><b>Reflect:</b> What does Jesus as "the Light" mean for your life today?</p>
+<p><b>Pray:</b> Ask God to open your heart to His Word.</p>
+</div>
+
+<div id="study" class="card hidden">
+<h2>📚 Bible Study</h2>
+<label>Choose a Topic:</label>
+<select id="topic" onchange="loadTopic()">
+<option value="faith">Faith</option>
+<option value="love">Love</option>
+<option value="peace">Peace</option>
+<option value="strength">Strength</option>
+<option value="forgiveness">Forgiveness</option>
+</select>
+<p class="verse" id="topicVerse"></p>
+<p id="topicRef"></p>
+<p id="topicNote"></p>
+<h3>Your Reflection</h3>
+<textarea id="reflect" rows="4" placeholder="What is God teaching you? Write here..."></textarea>
+<button onclick="alert('Saved in your heart! Keep meditating on it.')">Save Reflection</button>
+</div>
+
+<div id="notes" class="card hidden">
+<h2>📝 My Notes</h2>
+<input id="noteTitle" placeholder="Title e.g. Sermon on Sunday">
+<textarea id="noteText" rows="5" placeholder="Write your notes..."></textarea>
+<button onclick="saveNote()">Save Note</button>
+<div id="savedNotes"></div>
+</div>
+
+<div id="prayer" class="card hidden">
+<h2>🙏 Prayer List</h2>
+<input id="prayerName" placeholder="Who / What are you praying for?">
+<button onclick="addPrayer()">Add Prayer Request</button>
+<ul id="prayerList"></ul>
+<p class="small">Tip: Pray for one person every day.</p>
+</div>
+
+<p class="small" style="text-align:center">Made with ❤️ for Bible Study • Emmanuel</p>
+</div>
+
+<script>
+const verses=[
+["I can do all things through Christ who strengthens me.","Philippians 4:13"],
+["The Lord is my shepherd; I shall not want.","Psalm 23:1"],
+["For God so loved the world that He gave His only Son.","John 3:16"],
+["Trust in the Lord with all your heart.","Proverbs 3:5"],
+["Be still, and know that I am God.","Psalm 46:10"],
+["The Lord is my light and my salvation; whom shall I fear?","Psalm 27:1"],
+["Let all that you do be done in love.","1 Corinthians 16:14"]
+];
+function newVerse(){let v=verses[Math.floor(Math.random()*verses.length)];document.getElementById('verseText').innerText='"'+v[0]+'"';document.getElementById('verseRef').innerText=v[1];}
+const topics={
+faith:{v:"Now faith is the substance of things hoped for, the evidence of things not seen.",r:"Hebrews 11:1",n:"Faith means trusting God even when you cannot see the answer yet."},
+love:{v:"Love is patient, love is kind.",r:"1 Corinthians 13:4",n:"God's love is patient. Show that love to someone today."},
+peace:{v:"Peace I leave with you, My peace I give to you.",r:"John 14:27",n:"Jesus gives a peace the world cannot give."},
+strength:{v:"Be strong and courageous. Do not be afraid.",r:"Joshua 1:9",n:"God is with you wherever you go."},
+forgiveness:{v:"Forgive, and you will be forgiven.",r:"Luke 6:37",n:"Forgiveness frees your heart."}
+};
+function loadTopic(){let t=document.getElementById('topic').value;let d=topics[t];document.getElementById('topicVerse').innerText='"'+d.v+'"';document.getElementById('topicRef').innerText=d.r;document.getElementById('topicNote').innerText=d.n;}
+loadTopic();
+function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function saveNote(){let t=document.getElementById('noteTitle').value;let n=document.getElementById('noteText').value;if(!t||!n){alert('Write title and note first');return;}let d=document.createElement('div');d.style.cssText='background:#fdf6e3;padding:10px;border-radius:8px;margin-top:10px';d.innerHTML='<b>'+t+'</b><br>'+n;document.getElementById('savedNotes').appendChild(d);document.getElementById('noteTitle').value='';document.getElementById('noteText').value='';}
+function addPrayer(){let v=document.getElementById('prayerName').value;if(!v)return;let li=document.createElement('li');li.innerText='🙏 '+v;document.getElementById('prayerList').appendChild(li);document.getElementById('prayerName').value='';}
+</script>
+</body>
+</html>
